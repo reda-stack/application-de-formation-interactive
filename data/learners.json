@@ -1,0 +1,42 @@
+[
+  {
+    "nom": "Apprenant A01",
+    "email": "a01@example.invalid"
+  },
+  {
+    "nom": "Apprenant A02",
+    "email": "a02@example.invalid"
+  },
+  {
+    "nom": "Apprenant A03",
+    "email": "a03@example.invalid"
+  },
+  {
+    "nom": "Apprenant A04",
+    "email": "a04@example.invalid"
+  },
+  {
+    "nom": "Apprenant A05",
+    "email": "a05@example.invalid"
+  },
+  {
+    "nom": "Apprenant A06",
+    "email": "a06@example.invalid"
+  },
+  {
+    "nom": "Apprenant A07",
+    "email": "a07@example.invalid"
+  },
+  {
+    "nom": "Apprenant A08",
+    "email": "a08@example.invalid"
+  },
+  {
+    "nom": "Apprenant A09",
+    "email": "a09@example.invalid"
+  },
+  {
+    "nom": "Apprenant A10",
+    "email": "a10@example.invalid"
+  }
+]

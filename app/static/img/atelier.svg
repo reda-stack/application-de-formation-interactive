@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 408" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="pixels" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#323c63" opacity=".28"/></pattern>
+ <pattern id="line" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V9" stroke="#182841" stroke-width="2"/></pattern>
+ <path id="spark" d="M0 -20 Q2 -1 16 0 Q2 2 0 20 Q-3 2 -16 0 Q-3 -1 0 -20Z"/>
+</defs>
+<path d="M71 179C115 67 260 23 382 50S543 206 458 305 203 394 105 315C62 280 50 237 71 179Z" fill="#cff3e5"/>
+<circle cx="447" cy="249" r="85" fill="url(#pixels)"/><circle cx="117" cy="144" r="75" fill="url(#pixels)"/>
+<g stroke="#152844" stroke-width="3.5">
+<path d="M44 236C-11 324 117 391 329 246S575 34 499 37" stroke-width="2" stroke-dasharray="6 8"/>
+<use href="#spark" transform="translate(74 105) scale(1.15)" fill="#ffca53"/><use href="#spark" transform="translate(492 265) scale(.85)" fill="#ae98ef"/>
+<path d="m158 50-8-21m27 17 4-14m-39 30-15-7" />
+<g transform="translate(114 88) rotate(-6 156 114)">
+<rect x="9" y="12" width="338" height="236" rx="18" fill="#182941"/>
+<rect x="4" y="6" width="338" height="236" rx="18" fill="url(#line)"/>
+<rect width="338" height="236" rx="18" fill="#243551"/>
+<path d="M0 39V18Q0 0 18 0H320Q338 0 338 18V39Z" fill="#fffcf4"/>
+<circle cx="22" cy="20" r="5" fill="#ed937e" stroke-width="2.4"/><circle cx="41" cy="20" r="5" fill="#ffd069" stroke-width="2.4"/><circle cx="60" cy="20" r="5" fill="#79e1b5" stroke-width="2.4"/>
+<text x="135" y="25" fill="#1a2a42" font-family="Consolas,monospace" font-size="15" font-weight="bold" stroke="none">parcours.py</text>
+<g stroke="none" font-family="Consolas,monospace" font-size="17" font-weight="bold" fill="#f2f5ff">
+<g fill="#8ba1bb" font-size="14" font-weight="normal"><text x="19" y="78">1</text><text x="19" y="109">2</text><text x="19" y="140">3</text><text x="19" y="171">4</text><text x="19" y="202">5</text></g>
+<text x="46" y="78"><tspan fill="#c9abff">def </tspan><tspan fill="#75e5c0">bonjour</tspan>(nom):</text>
+<text x="74" y="109"><tspan fill="#c9abff">return </tspan><tspan fill="#ffda89">"Salut "</tspan> + nom</text>
+<text x="46" y="171"><tspan fill="#81cafb">print</tspan>(bonjour(<tspan fill="#ffda89">"Python"</tspan>))</text>
+<rect x="47" y="188" width="9" height="17" fill="#68dab7"/></g></g>
+<g transform="translate(387 34) rotate(10 59 54)">
+<rect x="4" y="6" width="113" height="104" rx="21" fill="#172840"/>
+<rect width="113" height="104" rx="21" fill="#fffdf6"/>
+<g transform="translate(17 13)" stroke-width="2.4">
+<path fill="#79dac0" d="M39 0c-14 0-18 4-18 11v9h19v3H12Q0 23 0 40t12 17h6v-7q0-13 13-13h18q10 0 10-10V11Q59 0 39 0Z"/>
+<path fill="#ffd261" d="M39 0c-14 0-18 4-18 11v9h19v3H12Q0 23 0 40t12 17h6v-7q0-13 13-13h18q10 0 10-10V11Q59 0 39 0Z" transform="translate(80 80) rotate(180)"/>
+<circle cx="31" cy="11" r="2" fill="#152844"/><circle cx="49" cy="69" r="2" fill="#152844"/></g></g>
+<g transform="translate(42 268) rotate(7 60 35)">
+<rect x="5" y="7" width="123" height="75" rx="15" fill="#192a43"/><rect width="123" height="75" rx="15" fill="#b8a4fa"/>
+<path d="m42 24-15 14 15 14m39-28 15 14-15 14M68 17 55 58" stroke-width="6"/></g>
+<g transform="translate(398 279) rotate(-9 40 40)"><circle cx="44" cy="46" r="38" fill="#172840"/><circle cx="40" cy="40" r="38" fill="#faca59"/>
+<path d="m23 39 12 13 22-24" stroke-width="7"/></g>
+<path d="M348 353q18-11 24-3 6 10-12 16-12 2-7-8 6-12 39-12" stroke-width="2.6"/>
+<circle cx="66" cy="205" r="6" fill="#fff"/><circle cx="514" cy="187" r="6" fill="#ffca53"/>
+<use href="#spark" transform="translate(213 366) scale(.68)" fill="#6cdcb5"/>
+</g></svg>

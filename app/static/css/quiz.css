@@ -1,0 +1,111 @@
+/* Cours, exercices et bilan */
+.columns,.quiz-layout{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(292px,1fr);gap:clamp(36px,6vw,86px);align-items:start}
+.columns>*,.quiz-layout>*{min-width:0}
+.side{border:1px solid var(--line);border-radius:var(--radius);padding:clamp(21px,2vw,30px);background:var(--wash);position:sticky;top:22px}
+.side h2,.lesson h2,.corrections h2,#finish h2{font-size:clamp(1.32rem,1.78vw,1.62rem)}
+.lesson,.corrections{border-top:1px solid var(--line);padding-top:28px}
+.lesson p{font-size:1.09rem;line-height:1.78;color:#404e64;margin-top:12px}
+.lines,.prompt,.correction h3,.option span,.bank summary span,.disclosures li{white-space:pre-wrap}
+.editor{color:white;border-radius:14px;overflow:hidden;background:#142039;margin:28px 0 36px}
+.editor .between{background:#1c2b47;padding:5px 16px 5px 24px;min-height:53px}
+.editor .between>span,.editor .text-button{display:flex;align-items:center;gap:9px;font-size:.88rem;font-weight:520;color:#e3ecff}
+.editor .between>span{font-family:var(--mono)}
+.editor .between>span svg{color:#ffda68}
+.editor .text-button{min-height:38px;padding:6px 10px}
+.editor .text-button:hover{background:#36486b;color:white}
+pre{overflow-x:auto;padding:24px;font-size:clamp(.86rem,1.28vw,1.03rem);line-height:1.85;tab-size:4}
+code,.option span,.correction dd{font-family:var(--mono)}
+.solution{margin-top:18px}
+.solution summary{display:inline-flex;gap:8px;color:var(--blue);font-weight:640;align-items:center;padding-block:8px}
+.solution summary:hover{color:var(--hover)}
+.solution[open] summary span:first-of-type,.solution:not([open]) summary span:last-child{display:none}
+.solution[open] svg{transform:rotate(180deg)}
+.solution p,.solution pre{background:var(--wash);border-left:3px solid var(--blue);padding:14px 18px;margin-top:10px}
+.quiz-start h2{display:flex;align-items:center;gap:10px}
+.quiz-start h2 svg,.feedback .between b{color:var(--blue)}
+.pairs{margin-block:26px}
+.pairs>div,.correction dl>div{display:flex;justify-content:space-between;gap:15px;padding-block:10px}
+.pairs>div+div{border-top:1px solid var(--line)}
+.pairs dt,.correction dt{color:var(--muted)}
+.pairs dd{font-weight:660}
+.quiz-start>p,.feedback p{margin-bottom:20px}
+
+/* Navigation et réponse au quiz */
+.quiz-layout{grid-template-columns:minmax(0,1fr) minmax(280px,344px);gap:clamp(36px,5vw,72px)}
+.quiz-guide{grid-column:2;grid-row:1}
+#quiz{grid-column:1;grid-row:1}
+.quiz-guide .between strong{font-size:.95rem;color:var(--muted)}
+.quiz-guide nav{display:flex;flex-wrap:wrap;gap:8px;margin-block:22px 19px}
+.quiz-guide nav a{display:grid;place-items:center;width:min(40px,calc((100% - 40px)/6));height:40px;background:white;border:1px solid #bbc6d8;border-radius:7px;font-weight:600;position:relative}
+.quiz-guide a.done{background:var(--blue);border-color:var(--blue);color:white}
+.quiz-guide nav a:hover{box-shadow:0 0 0 2px #9cb4ff}
+.save-state{color:var(--muted);display:flex;align-items:center;gap:8px;font-size:.9rem}
+.quiz-guide .link{margin-top:18px;font-size:.94rem;display:flex;width:fit-content}
+#retry,#incomplete{color:var(--red)}
+.question{width:100%;margin:0 0 33px;border-bottom:1px solid var(--line);padding-bottom:31px}
+.question:focus-visible{outline-offset:9px}
+.question legend{display:block;width:100%;margin-bottom:15px}
+.question .between{font-size:.9rem;font-weight:560;color:var(--muted)}
+.question .between span:first-child{color:var(--blue);font-weight:650}
+.prompt{display:block;font-size:clamp(1.14rem,1.53vw,1.34rem);font-weight:660;letter-spacing:-.025em;line-height:1.45;margin-top:9px}
+.option{border:1px solid #ced5e1;border-radius:10px;display:flex;align-items:baseline;padding:14px 18px;gap:14px;transition:background-color .15s,border-color .15s}
+.option+.option{margin-top:10px}
+.option:hover{background:var(--wash);border-color:#8c9fbd}
+.option:has(:checked){background:var(--pale);border-color:var(--blue);box-shadow:inset 0 0 0 .5px var(--blue);color:#163daa}
+.option input{align-self:flex-start}
+.option span{font-size:.98rem;line-height:1.5}
+#finish p{margin-block:13px}
+#finish .button{margin-top:14px}
+#finish .missing{color:var(--muted)}
+/* Corrigé */
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff2d3;border-radius:var(--radius);padding:clamp(22px,3vw,38px);margin-bottom:38px;flex-wrap:wrap}
+.result-head.success{background:var(--mint)}
+.result-head p{color:#3c4b5e;margin-top:8px}
+.result-head>strong{font-size:clamp(2.2rem,4.45vw,3.7rem);line-height:1;color:#805501;letter-spacing:-.06em}
+.result-head.success>strong{color:var(--green)}
+.feedback .between{margin:24px 0 9px}
+.feedback p{font-size:.95rem;margin-top:10px}
+.corrections{border-top:0;padding-top:4px}
+.correction{padding:25px 0;border-bottom:1px solid var(--line)}
+.correction h3{line-height:1.4;display:flex;gap:10px;align-items:flex-start}
+.correction h3>span{flex:none;display:inline-flex;align-items:center;height:1.4em;white-space:normal}
+.correction dl{margin:15px 0 11px}
+.correction dl>div{justify-content:flex-start;padding-block:5px}
+.correction dt{flex:0 0 130px}
+.correction dd{white-space:pre-wrap;font-size:.96rem}
+.correction dl>div:last-child dd{font-weight:640;color:var(--green)}
+@media(max-width:950px){
+  .columns,.quiz-layout{gap:30px;grid-template-columns:minmax(0,1fr) minmax(265px,.52fr)}
+  .quiz-guide nav{gap:6px}
+  .quiz-guide nav a{width:calc((100% - 30px)/6);height:38px}
+}
+@media(max-width:820px){
+  .columns,.quiz-layout{grid-template-columns:minmax(0,1fr);gap:26px}
+  .quiz-guide,#quiz{grid-column:1;grid-row:auto}
+  .side{position:static}
+  .quiz-guide{padding:14px 17px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+  .quiz-guide nav{margin:0;order:3;flex-basis:100%}
+  .quiz-guide nav a{width:39px;height:39px}
+  .quiz-guide .link{margin:0}
+  .quiz-guide .between{gap:8px}
+  .quiz-guide h2{font-size:1rem}
+  .feedback{grid-row:1}
+  .feedback .between{margin-top:16px}
+  .lesson{padding-top:23px}
+  .lesson p{font-size:1.04rem}
+}
+@media(max-width:540px){
+  .quiz-guide nav{order:0}
+  .quiz-guide nav a{flex:1;min-width:32px;max-width:46px}
+  .quiz-guide .save-state,.quiz-guide .link{font-size:.83rem}
+  .option{padding:13px;gap:12px}
+  .option span{font-size:.92rem}
+  .question{margin-bottom:24px;padding-bottom:24px}
+  .result-head{flex-direction:column-reverse;align-items:flex-start}
+  .correction dl>div{flex-direction:column;gap:1px}
+  .correction dt{flex:auto;font-size:.91rem}
+  pre{padding:17px 13px;font-size:.81rem}
+  .editor .between{padding-inline:12px}
+  .editor .between>span{font-size:.8rem}
+  #finish .button{width:100%}
+}

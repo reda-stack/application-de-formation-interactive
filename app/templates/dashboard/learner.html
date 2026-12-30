@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui %}
+{% block title %}Mon espace{% endblock %}
+{% block content %}
+<div class="page-title"><h1>Bonjour, {{current_user.nom}}</h1>{{ui.cv(current_user.id)}}</div>
+{% set opened=progress.values()|selectattr('essai_ouvert')|first %}
+{% set next=opened or progress.values()|selectattr('etat','eq','disponible')|first %}
+<section class="progress-board">
+  <div>
+    <h2>Mon parcours Python</h2>
+    <p>{{passed}} module{{'s' if passed>1}} obligatoire{{'s' if passed>1}} validé{{'s' if passed>1}} sur {{total}}</p>
+    {{ui.bar(passed,total,'Modules obligatoires validés')}}
+  </div>
+  {% if cert %}{% include 'certificates/certificate.html' %}
+  {% elif next %}
+  <div class="next-up">
+    <div><span>{{'Quiz en cours' if opened else 'Prochain module'}}</span><h3>{{next.titre}}</h3></div>
+    <a class="button" href="{{url_for('quiz.show',aid=opened.essai_ouvert) if opened else url_for('courses.detail',mid=next.module_id)}}">{{'Reprendre le quiz' if opened else 'Ouvrir le cours'}} {{icon('go',18)}}</a>
+  </div>
+  {% else %}
+  <div class="next-up"><p>Aucun nouveau quiz disponible.</p><a class="button outline" href="/historique">Revoir mes résultats</a></div>
+  {% endif %}
+</section>
+<div class="section-line"><h2>Mes modules</h2><a class="link" href="/historique">{{icon('clock',18)}} Historique</a></div>
+{% include 'courses/cards.html' %}
+{% endblock %}

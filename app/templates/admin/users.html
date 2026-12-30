@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui %}
+{% block title %}Apprenants{% endblock %}
+{% block content %}{% set full_list=true %}{% include 'admin/table.html' %}{% endblock %}
+{% block scripts %}<script defer src="/static/js/dashboard.js"></script>{% endblock %}

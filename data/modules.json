@@ -1,0 +1,66 @@
+[
+  {
+    "code": "M1",
+    "titre": "Bases de Python",
+    "contenu": "Prédisez le résultat de 2 + 3 * 4, puis comparez-le à (2 + 3) * 4.",
+    "obligatoire": true,
+    "seuil": "70.00",
+    "max_tentatives": 3,
+    "questions_par_competence": 3,
+    "prerequis": [],
+    "competences": [
+      {
+        "libelle": "Types et conversions",
+        "conseil": "Comparer int(), str() et bool() sur des valeurs simples."
+      },
+      {
+        "libelle": "Opérateurs",
+        "conseil": "Revoir les priorités et distinguer quotient et reste."
+      }
+    ]
+  },
+  {
+    "code": "M2",
+    "titre": "Contrôle du programme",
+    "contenu": "Énumérez les entiers pairs produits par range(2, 9, 2).",
+    "obligatoire": true,
+    "seuil": "70.00",
+    "max_tentatives": 3,
+    "questions_par_competence": 3,
+    "prerequis": [
+      "M1"
+    ],
+    "competences": [
+      {
+        "libelle": "Conditions",
+        "conseil": "Tester les valeurs limites avec if, elif et else."
+      },
+      {
+        "libelle": "Boucles",
+        "conseil": "Dérouler la boucle et noter les valeurs successives."
+      }
+    ]
+  },
+  {
+    "code": "M3",
+    "titre": "Fonctions et collections",
+    "contenu": "Définissez une fonction qui renvoie le dernier élément d’une liste non vide.",
+    "obligatoire": true,
+    "seuil": "70.00",
+    "max_tentatives": 3,
+    "questions_par_competence": 3,
+    "prerequis": [
+      "M2"
+    ],
+    "competences": [
+      {
+        "libelle": "Fonctions",
+        "conseil": "Distinguer les paramètres, les arguments et la valeur de retour."
+      },
+      {
+        "libelle": "Listes",
+        "conseil": "Repérer les indices et les bornes des tranches."
+      }
+    ]
+  }
+]

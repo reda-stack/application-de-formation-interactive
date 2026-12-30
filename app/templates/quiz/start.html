@@ -1,0 +1,22 @@
+<aside class="quiz-start side">
+  <h2>{{icon('quiz',23)}} Quiz du module</h2>
+  {% if not m.obligatoire %}<p class="optional-note">Ce module est facultatif pour le certificat.</p>{% endif %}
+  {% if not m.quiz_ready and not row.essai_ouvert %}
+    <p class="quiz-pending">Le cours est accessible. Le quiz est en préparation.</p>
+    <a href="/modules" class="button outline wide">Voir les modules</a>
+  {% else %}
+  <dl class="pairs">
+    <div><dt>Questions</dt><dd>{{m.questions_par_competence*m.skills|length}}</dd></div>
+    <div><dt>Seuil de réussite</dt><dd>{{ui.pct(m.seuil)}}</dd></div>
+    <div><dt>Essais utilisés</dt><dd>{{row.nb_essais}} / {{m.max_tentatives}}</dd></div>
+  </dl>
+  {% if row.etat in ('valide','epuise') %}
+    <p>{{'Module validé.' if row.etat=='valide' else 'Vous avez utilisé tous les essais disponibles.'}}</p>
+    <a class="button outline wide" href="/historique">Revoir mes résultats</a>
+  {% else %}
+    <form method="post" data-busy action="{{url_for('quiz.start',mid=m.id)}}">{{csrf()}}
+      <button class="button wide">{{'Reprendre le quiz' if row.essai_ouvert else 'Commencer le quiz'}} {{icon('go',18)}}</button>
+    </form>
+  {% endif %}
+  {% endif %}
+</aside>

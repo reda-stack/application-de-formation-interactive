@@ -1,0 +1,35 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui %}
+{% block layout %}home{% endblock %}
+{% block content %}
+<section class="hero shell">
+  <div class="hero-text">
+    <div class="level">{{icon('signal',19)}} Niveau débutant</div>
+    <h1>Apprenez à coder<br>en <span translate="no">Python</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p>Écrivez vos premiers programmes, validez les quiz et obtenez votre certificat à votre rythme.</p>
+    <div class="actions">
+      <a class="button primary" href="/inscription">Commencer le parcours {{icon('enter',20)}}</a>
+      <a class="text-button" href="#programme">Voir le programme {{icon('below',17)}}</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="/static/img/atelier-python.png" fetchpriority="high" width="1536" height="1024" alt="">
+  </div>
+</section>
+<section id="programme" class="catalogue"><div class="shell">
+  <div class="section-line"><h2>Le programme</h2>
+    <div class="facts"><span>{{icon('layers',18)}}{{modules|length}} modules</span><span>{{icon('quiz',18)}}{{count}} questions</span></div>
+  </div>
+  {% include 'courses/cards.html' %}
+</div></section>
+<section id="certification" class="shell diploma-strip">
+  <div class="diploma-art" aria-hidden="true">
+    <div class="paper">{{ui.mark()}}<strong>Certificat de réussite</strong><span>Les bases de Python</span>
+      <div class="paper-lines"></div><b>{{icon('award',40)}}</b></div>
+  </div>
+  <div><h2>Un certificat à votre nom</h2>
+    <p>Une fois les modules obligatoires validés, téléchargez votre certificat PDF depuis votre espace. Il porte un identifiant unique.</p>
+    <p>Votre bilan reste accessible tout au long du parcours.</p>
+    <a class="button outline" href="/connexion">Accéder à mon espace</a>
+  </div>
+</section>
+{% endblock %}

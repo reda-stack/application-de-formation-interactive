@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Mes modules{% endblock %}
+{% block content %}
+<div class="page-title"><div><h1>Mes modules</h1>
+  <p>Validez les prérequis pour accéder aux modules suivants.</p></div>
+  <a class="link" href="/historique">{{icon('clock',18)}} Historique des quiz</a>
+</div>
+{% include 'courses/cards.html' %}
+{% endblock %}

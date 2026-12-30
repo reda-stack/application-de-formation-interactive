@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui %}
+{% block title %}Vue d’ensemble{% endblock %}
+{% block content %}
+{% set certified=people|selectattr('uuid')|list|length %}
+<div class="page-title"><div><h1>Suivi du parcours</h1>
+  <p>{{people|length}} apprenant{{'s' if people|length>1}} · {{certified}} certificat{{'s' if certified>1}} délivré{{'s' if certified>1}}</p></div>
+  <a class="button outline compact" href="/admin/modules">{{icon('edit',17)}} Paramétrer les modules</a></div>
+<div class="analytics">
+  {% include 'admin/statistics.html' %}
+  <section class="skills">
+    <h2>Résultats par compétence</h2><p>Moyenne de toutes les tentatives terminées.</p>
+    {% for row in skills %}<div class="skill">
+      <span>{{row.libelle}}</span>{{ui.bar(row.note,100,row.libelle)}}<strong>{{ui.pct(row.note)}}</strong>
+    </div>{% else %}<p>Aucune tentative terminée.</p>{% endfor %}
+  </section>
+</div>
+<section class="people">{% include 'admin/table.html' %}</section>
+{% endblock %}
+{% block scripts %}<script defer src="/static/js/dashboard.js"></script>{% endblock %}

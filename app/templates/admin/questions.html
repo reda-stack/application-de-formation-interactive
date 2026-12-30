@@ -1,0 +1,46 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui %}
+{% block title %}Banque de questions{% endblock %}
+{% block content %}
+<div class="page-title"><h1>Banque de questions</h1><a class="button compact" href="/admin/questions/nouvelle">{{icon('plus',18)}} Ajouter une question</a></div>
+<div class="bank">
+  <aside class="side">
+    <label class="search" hidden>{{icon('search',18)}}<input type="search" name="q" id="search" aria-label="Rechercher une question" placeholder="Rechercher une question…" autocomplete="off"></label>
+    <nav aria-label="Modules">
+      {% for m in modules %}<a href="#module-{{m.id}}"><span>{{m.code}}</span>{{m.titre}}</a>{% endfor %}
+    </nav>
+    <span id="matches" class="sr" role="status"></span>
+  </aside>
+  <div>
+    <p class="empty" id="none" hidden>Aucune question ne correspond à votre recherche.</p>
+    {% for m in modules %}
+    <section id="module-{{m.id}}" data-group>
+      <h2>{{m.titre}}</h2>
+      {% for skill in m.skills %}
+      <div class="chapter" data-group>
+        <div class="between skill-header">
+          <h3>{{skill.libelle}}</h3>
+          <a class="link" href="{{url_for('admin.edit_question',skill_id=skill.id)}}">{{icon('plus',16)}} Ajouter une question<span class="sr"> pour {{skill.libelle}}</span></a>
+        </div>
+        {% if skill.available < m.questions_par_competence %}
+          <p class="quiz-shortage">{{skill.available}} / {{m.questions_par_competence}} questions nécessaires pour cette compétence.</p>
+        {% endif %}
+        <div class="disclosures">
+          {% for q in skill.questions if q.active %}
+          <details id="question-{{q.id}}" data-filter="{{m.titre}} {{skill.libelle}} {{q.enonce}}">
+            <summary><span class="ordinal">{{'%02d'|format(loop.index)}}</span><span>{{q.enonce|replace(' ?',' ?')}}</span>{{icon('down',18)}}</summary>
+            <div>
+              <p>Poids {{('%g'|format(q.poids))|replace('.',',')}} · Version {{q.version}}</p>
+              <ul>{% for c in q.choices %}<li class="{{'good' if c.correct}}">{{c.texte}}{% if c.correct %} {{icon('check',17)}}<span class="sr">Bonne réponse</span>{% endif %}</li>{% endfor %}</ul>
+              <p>{{q.explication}}</p><a class="link" href="{{url_for('admin.edit_question',qid=q.id)}}">{{icon('edit',17)}} Modifier la question</a>
+            </div>
+          </details>
+          {% else %}<p>Aucune question active.</p>{% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script defer src="/static/js/dashboard.js"></script>{% endblock %}

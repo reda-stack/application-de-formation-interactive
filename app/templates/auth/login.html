@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}{{'Inscription' if register else 'Connexion'}}{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <div class="auth-picture"><img src="/static/img/atelier-python.png" width="1536" height="1024" alt=""></div>
+  <section class="auth-form">
+    <h1>{{'Créer un compte' if register else 'Se connecter'}}</h1>
+    <p>{{'Inscrivez-vous pour commencer le premier module.' if register else 'Retrouvez vos cours et vos résultats.'}}</p>
+    <form method="post" data-busy>
+      {{form.hidden_tag()}}
+      {% for name in (['nom','email','password','confirm'] if register else ['email','password']) %}
+        {% set field=form[name] %}
+        {% set hint=name=='password' and register %}
+        <div class="field">
+          <label for="{{name}}">{{field.label.text}}</label>
+          <div class="field-wrap">
+            {% set password=name in ['password','confirm'] %}
+            <input name="{{name}}" id="{{name}}" required
+              {% if password %}type="password" autocomplete="{{'new-password' if register else 'current-password'}}" {% if register %}minlength="10"{% endif %} maxlength="256"
+              {% elif name=='email' %}type="email" spellcheck="false" autocapitalize="none" autocomplete="username" maxlength="254" value="{{field.data or ''}}" placeholder="nom@exemple.fr…"
+              {% else %}type="text" autocomplete="name" maxlength="100" minlength="2" value="{{field.data or ''}}"{% endif %}
+              {% if field.errors %}aria-invalid="true" aria-describedby="{{name}}-err"{% elif hint %}aria-describedby="pass-hint"{% endif %}>
+            {% if password %}<button type="button" class="icon-button reveal" data-reveal="{{name}}" aria-controls="{{name}}" aria-label="Afficher le mot de passe" aria-pressed="false" hidden>{{icon('eye')}}</button>{% endif %}
+          </div>
+          {% if hint %}<small id="pass-hint">10 caractères minimum</small>{% endif %}
+          {% if field.errors %}<small role="alert" class="field-error" id="{{name}}-err">{{field.errors[0]}}</small>{% endif %}
+        </div>
+      {% endfor %}
+      <button class="button wide">{{'Créer mon compte' if register else 'Se connecter'}}</button>
+    </form>
+    <p>{{'Déjà inscrit ?' if register else 'Première visite ?'}} <a class="link" href="{{'/connexion' if register else '/inscription'}}">{{'Se connecter' if register else 'Créer un compte'}}</a></p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,954 @@
+[
+  {
+    "nom": "Apprenant A01",
+    "code": "M1",
+    "numero": 1,
+    "graine": 10101,
+    "statut": "reussie",
+    "score": "90.00",
+    "reponses": [
+      {
+        "question_id": 8,
+        "choix_id": 23
+      },
+      {
+        "question_id": 2,
+        "choix_id": 5
+      },
+      {
+        "question_id": 4,
+        "choix_id": 11
+      },
+      {
+        "question_id": 7,
+        "choix_id": 19
+      },
+      {
+        "question_id": 9,
+        "choix_id": 27
+      },
+      {
+        "question_id": 3,
+        "choix_id": 9
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A01",
+    "code": "M2",
+    "numero": 1,
+    "graine": 10201,
+    "statut": "reussie",
+    "score": "100.00",
+    "reponses": [
+      {
+        "question_id": 18,
+        "choix_id": 52
+      },
+      {
+        "question_id": 15,
+        "choix_id": 43
+      },
+      {
+        "question_id": 14,
+        "choix_id": 41
+      },
+      {
+        "question_id": 11,
+        "choix_id": 32
+      },
+      {
+        "question_id": 19,
+        "choix_id": 57
+      },
+      {
+        "question_id": 16,
+        "choix_id": 48
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A01",
+    "code": "M3",
+    "numero": 1,
+    "graine": 10301,
+    "statut": "reussie",
+    "score": "90.00",
+    "reponses": [
+      {
+        "question_id": 21,
+        "choix_id": 62
+      },
+      {
+        "question_id": 26,
+        "choix_id": 77
+      },
+      {
+        "question_id": 25,
+        "choix_id": 75
+      },
+      {
+        "question_id": 29,
+        "choix_id": 86
+      },
+      {
+        "question_id": 22,
+        "choix_id": 66
+      },
+      {
+        "question_id": 28,
+        "choix_id": 84
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A02",
+    "code": "M1",
+    "numero": 1,
+    "graine": 20101,
+    "statut": "reussie",
+    "score": "100.00",
+    "reponses": [
+      {
+        "question_id": 8,
+        "choix_id": 23
+      },
+      {
+        "question_id": 5,
+        "choix_id": 13
+      },
+      {
+        "question_id": 3,
+        "choix_id": 9
+      },
+      {
+        "question_id": 6,
+        "choix_id": 18
+      },
+      {
+        "question_id": 10,
+        "choix_id": 28
+      },
+      {
+        "question_id": 4,
+        "choix_id": 11
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A02",
+    "code": "M2",
+    "numero": 1,
+    "graine": 20201,
+    "statut": "reussie",
+    "score": "90.00",
+    "reponses": [
+      {
+        "question_id": 16,
+        "choix_id": 46
+      },
+      {
+        "question_id": 11,
+        "choix_id": 32
+      },
+      {
+        "question_id": 18,
+        "choix_id": 52
+      },
+      {
+        "question_id": 12,
+        "choix_id": 34
+      },
+      {
+        "question_id": 20,
+        "choix_id": 59
+      },
+      {
+        "question_id": 14,
+        "choix_id": 41
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A02",
+    "code": "M3",
+    "numero": 1,
+    "graine": 20301,
+    "statut": "reussie",
+    "score": "90.00",
+    "reponses": [
+      {
+        "question_id": 28,
+        "choix_id": 84
+      },
+      {
+        "question_id": 24,
+        "choix_id": 70
+      },
+      {
+        "question_id": 27,
+        "choix_id": 79
+      },
+      {
+        "question_id": 30,
+        "choix_id": 88
+      },
+      {
+        "question_id": 21,
+        "choix_id": 62
+      },
+      {
+        "question_id": 22,
+        "choix_id": 66
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A03",
+    "code": "M1",
+    "numero": 1,
+    "graine": 30101,
+    "statut": "reussie",
+    "score": "90.00",
+    "reponses": [
+      {
+        "question_id": 3,
+        "choix_id": 9
+      },
+      {
+        "question_id": 9,
+        "choix_id": 27
+      },
+      {
+        "question_id": 4,
+        "choix_id": 11
+      },
+      {
+        "question_id": 2,
+        "choix_id": 5
+      },
+      {
+        "question_id": 8,
+        "choix_id": 23
+      },
+      {
+        "question_id": 7,
+        "choix_id": 19
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A03",
+    "code": "M2",
+    "numero": 1,
+    "graine": 30201,
+    "statut": "reussie",
+    "score": "91.67",
+    "reponses": [
+      {
+        "question_id": 13,
+        "choix_id": 39
+      },
+      {
+        "question_id": 16,
+        "choix_id": 48
+      },
+      {
+        "question_id": 17,
+        "choix_id": 49
+      },
+      {
+        "question_id": 15,
+        "choix_id": 43
+      },
+      {
+        "question_id": 20,
+        "choix_id": 59
+      },
+      {
+        "question_id": 14,
+        "choix_id": 41
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A03",
+    "code": "M3",
+    "numero": 1,
+    "graine": 30301,
+    "statut": "reussie",
+    "score": "100.00",
+    "reponses": [
+      {
+        "question_id": 26,
+        "choix_id": 77
+      },
+      {
+        "question_id": 23,
+        "choix_id": 68
+      },
+      {
+        "question_id": 22,
+        "choix_id": 66
+      },
+      {
+        "question_id": 21,
+        "choix_id": 61
+      },
+      {
+        "question_id": 27,
+        "choix_id": 79
+      },
+      {
+        "question_id": 30,
+        "choix_id": 88
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A04",
+    "code": "M1",
+    "numero": 1,
+    "graine": 40101,
+    "statut": "reussie",
+    "score": "88.89",
+    "reponses": [
+      {
+        "question_id": 2,
+        "choix_id": 4
+      },
+      {
+        "question_id": 9,
+        "choix_id": 27
+      },
+      {
+        "question_id": 4,
+        "choix_id": 11
+      },
+      {
+        "question_id": 1,
+        "choix_id": 1
+      },
+      {
+        "question_id": 8,
+        "choix_id": 23
+      },
+      {
+        "question_id": 6,
+        "choix_id": 18
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A04",
+    "code": "M2",
+    "numero": 1,
+    "graine": 40201,
+    "statut": "echouee",
+    "score": "36.36",
+    "reponses": [
+      {
+        "question_id": 14,
+        "choix_id": 41
+      },
+      {
+        "question_id": 17,
+        "choix_id": 50
+      },
+      {
+        "question_id": 12,
+        "choix_id": 34
+      },
+      {
+        "question_id": 18,
+        "choix_id": 53
+      },
+      {
+        "question_id": 13,
+        "choix_id": 37
+      },
+      {
+        "question_id": 20,
+        "choix_id": 58
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A05",
+    "code": "M1",
+    "numero": 1,
+    "graine": 50101,
+    "statut": "reussie",
+    "score": "100.00",
+    "reponses": [
+      {
+        "question_id": 4,
+        "choix_id": 11
+      },
+      {
+        "question_id": 2,
+        "choix_id": 4
+      },
+      {
+        "question_id": 3,
+        "choix_id": 9
+      },
+      {
+        "question_id": 10,
+        "choix_id": 28
+      },
+      {
+        "question_id": 9,
+        "choix_id": 27
+      },
+      {
+        "question_id": 7,
+        "choix_id": 19
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A05",
+    "code": "M2",
+    "numero": 1,
+    "graine": 50201,
+    "statut": "echouee",
+    "score": "30.00",
+    "reponses": [
+      {
+        "question_id": 18,
+        "choix_id": 53
+      },
+      {
+        "question_id": 13,
+        "choix_id": 37
+      },
+      {
+        "question_id": 16,
+        "choix_id": 48
+      },
+      {
+        "question_id": 15,
+        "choix_id": 44
+      },
+      {
+        "question_id": 17,
+        "choix_id": 50
+      },
+      {
+        "question_id": 12,
+        "choix_id": 34
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A06",
+    "code": "M1",
+    "numero": 1,
+    "graine": 60101,
+    "statut": "echouee",
+    "score": "33.33",
+    "reponses": [
+      {
+        "question_id": 2,
+        "choix_id": 4
+      },
+      {
+        "question_id": 6,
+        "choix_id": 18
+      },
+      {
+        "question_id": 1,
+        "choix_id": 2
+      },
+      {
+        "question_id": 7,
+        "choix_id": 20
+      },
+      {
+        "question_id": 9,
+        "choix_id": 25
+      },
+      {
+        "question_id": 5,
+        "choix_id": 14
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A06",
+    "code": "M1",
+    "numero": 2,
+    "graine": 60102,
+    "statut": "en_cours",
+    "score": null,
+    "reponses": [
+      {
+        "question_id": 10,
+        "choix_id": 28
+      },
+      {
+        "question_id": 4,
+        "choix_id": 10
+      },
+      {
+        "question_id": 6,
+        "choix_id": null
+      },
+      {
+        "question_id": 1,
+        "choix_id": null
+      },
+      {
+        "question_id": 8,
+        "choix_id": null
+      },
+      {
+        "question_id": 2,
+        "choix_id": null
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A07",
+    "code": "M1",
+    "numero": 1,
+    "graine": 70101,
+    "statut": "echouee",
+    "score": "37.50",
+    "reponses": [
+      {
+        "question_id": 1,
+        "choix_id": 2
+      },
+      {
+        "question_id": 7,
+        "choix_id": 19
+      },
+      {
+        "question_id": 4,
+        "choix_id": 10
+      },
+      {
+        "question_id": 9,
+        "choix_id": 25
+      },
+      {
+        "question_id": 2,
+        "choix_id": 4
+      },
+      {
+        "question_id": 6,
+        "choix_id": 16
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A07",
+    "code": "M1",
+    "numero": 2,
+    "graine": 70102,
+    "statut": "en_cours",
+    "score": null,
+    "reponses": [
+      {
+        "question_id": 2,
+        "choix_id": 4
+      },
+      {
+        "question_id": 9,
+        "choix_id": 25
+      },
+      {
+        "question_id": 8,
+        "choix_id": null
+      },
+      {
+        "question_id": 7,
+        "choix_id": null
+      },
+      {
+        "question_id": 5,
+        "choix_id": null
+      },
+      {
+        "question_id": 1,
+        "choix_id": null
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A08",
+    "code": "M1",
+    "numero": 1,
+    "graine": 80101,
+    "statut": "reussie",
+    "score": "100.00",
+    "reponses": [
+      {
+        "question_id": 10,
+        "choix_id": 28
+      },
+      {
+        "question_id": 2,
+        "choix_id": 4
+      },
+      {
+        "question_id": 6,
+        "choix_id": 18
+      },
+      {
+        "question_id": 5,
+        "choix_id": 13
+      },
+      {
+        "question_id": 9,
+        "choix_id": 27
+      },
+      {
+        "question_id": 1,
+        "choix_id": 2
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A08",
+    "code": "M2",
+    "numero": 1,
+    "graine": 80201,
+    "statut": "reussie",
+    "score": "90.00",
+    "reponses": [
+      {
+        "question_id": 18,
+        "choix_id": 52
+      },
+      {
+        "question_id": 17,
+        "choix_id": 49
+      },
+      {
+        "question_id": 16,
+        "choix_id": 48
+      },
+      {
+        "question_id": 12,
+        "choix_id": 34
+      },
+      {
+        "question_id": 14,
+        "choix_id": 41
+      },
+      {
+        "question_id": 15,
+        "choix_id": 43
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A08",
+    "code": "M3",
+    "numero": 1,
+    "graine": 80301,
+    "statut": "echouee",
+    "score": "36.36",
+    "reponses": [
+      {
+        "question_id": 28,
+        "choix_id": 84
+      },
+      {
+        "question_id": 24,
+        "choix_id": 71
+      },
+      {
+        "question_id": 25,
+        "choix_id": 73
+      },
+      {
+        "question_id": 27,
+        "choix_id": 79
+      },
+      {
+        "question_id": 21,
+        "choix_id": 61
+      },
+      {
+        "question_id": 29,
+        "choix_id": 85
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A08",
+    "code": "M3",
+    "numero": 2,
+    "graine": 80302,
+    "statut": "echouee",
+    "score": "25.00",
+    "reponses": [
+      {
+        "question_id": 24,
+        "choix_id": 70
+      },
+      {
+        "question_id": 28,
+        "choix_id": 82
+      },
+      {
+        "question_id": 29,
+        "choix_id": 85
+      },
+      {
+        "question_id": 25,
+        "choix_id": 73
+      },
+      {
+        "question_id": 23,
+        "choix_id": 67
+      },
+      {
+        "question_id": 26,
+        "choix_id": 77
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A08",
+    "code": "M3",
+    "numero": 3,
+    "graine": 80303,
+    "statut": "echouee",
+    "score": "38.46",
+    "reponses": [
+      {
+        "question_id": 29,
+        "choix_id": 86
+      },
+      {
+        "question_id": 30,
+        "choix_id": 89
+      },
+      {
+        "question_id": 23,
+        "choix_id": 68
+      },
+      {
+        "question_id": 25,
+        "choix_id": 73
+      },
+      {
+        "question_id": 26,
+        "choix_id": 77
+      },
+      {
+        "question_id": 24,
+        "choix_id": 71
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A09",
+    "code": "M1",
+    "numero": 1,
+    "graine": 90101,
+    "statut": "reussie",
+    "score": "92.31",
+    "reponses": [
+      {
+        "question_id": 10,
+        "choix_id": 28
+      },
+      {
+        "question_id": 8,
+        "choix_id": 23
+      },
+      {
+        "question_id": 4,
+        "choix_id": 11
+      },
+      {
+        "question_id": 3,
+        "choix_id": 9
+      },
+      {
+        "question_id": 7,
+        "choix_id": 20
+      },
+      {
+        "question_id": 5,
+        "choix_id": 13
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A09",
+    "code": "M2",
+    "numero": 1,
+    "graine": 90201,
+    "statut": "echouee",
+    "score": "33.33",
+    "reponses": [
+      {
+        "question_id": 12,
+        "choix_id": 34
+      },
+      {
+        "question_id": 18,
+        "choix_id": 52
+      },
+      {
+        "question_id": 15,
+        "choix_id": 44
+      },
+      {
+        "question_id": 17,
+        "choix_id": 50
+      },
+      {
+        "question_id": 13,
+        "choix_id": 37
+      },
+      {
+        "question_id": 20,
+        "choix_id": 58
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A09",
+    "code": "M2",
+    "numero": 2,
+    "graine": 90202,
+    "statut": "echouee",
+    "score": "16.67",
+    "reponses": [
+      {
+        "question_id": 18,
+        "choix_id": 53
+      },
+      {
+        "question_id": 11,
+        "choix_id": 32
+      },
+      {
+        "question_id": 12,
+        "choix_id": 34
+      },
+      {
+        "question_id": 15,
+        "choix_id": 44
+      },
+      {
+        "question_id": 20,
+        "choix_id": 58
+      },
+      {
+        "question_id": 19,
+        "choix_id": 55
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A09",
+    "code": "M2",
+    "numero": 3,
+    "graine": 90203,
+    "statut": "en_cours",
+    "score": null,
+    "reponses": [
+      {
+        "question_id": 13,
+        "choix_id": 39
+      },
+      {
+        "question_id": 16,
+        "choix_id": 46
+      },
+      {
+        "question_id": 11,
+        "choix_id": null
+      },
+      {
+        "question_id": 18,
+        "choix_id": null
+      },
+      {
+        "question_id": 20,
+        "choix_id": null
+      },
+      {
+        "question_id": 14,
+        "choix_id": null
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A10",
+    "code": "M1",
+    "numero": 1,
+    "graine": 100101,
+    "statut": "reussie",
+    "score": "90.00",
+    "reponses": [
+      {
+        "question_id": 4,
+        "choix_id": 11
+      },
+      {
+        "question_id": 6,
+        "choix_id": 18
+      },
+      {
+        "question_id": 2,
+        "choix_id": 5
+      },
+      {
+        "question_id": 3,
+        "choix_id": 9
+      },
+      {
+        "question_id": 9,
+        "choix_id": 27
+      },
+      {
+        "question_id": 8,
+        "choix_id": 23
+      }
+    ]
+  },
+  {
+    "nom": "Apprenant A10",
+    "code": "M2",
+    "numero": 1,
+    "graine": 100201,
+    "statut": "reussie",
+    "score": "100.00",
+    "reponses": [
+      {
+        "question_id": 20,
+        "choix_id": 59
+      },
+      {
+        "question_id": 18,
+        "choix_id": 52
+      },
+      {
+        "question_id": 13,
+        "choix_id": 39
+      },
+      {
+        "question_id": 19,
+        "choix_id": 57
+      },
+      {
+        "question_id": 11,
+        "choix_id": 32
+      },
+      {
+        "question_id": 15,
+        "choix_id": 43
+      }
+    ]
+  }
+]

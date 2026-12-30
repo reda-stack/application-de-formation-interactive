@@ -1,0 +1,60 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui %}
+{% block title %}Gestion des modules{% endblock %}
+{% block content %}
+<div class="page-title">
+  <div><h1>Gestion des modules</h1>
+    <p>Modifiez les cours, leurs quiz et les conditions d’accès.</p>
+  </div>
+  <a class="button" href="{{url_for('admin.new_module')}}">{{icon('plus',19)}} Ajouter un module</a>
+</div>
+<div class="module-list">
+{% for m in modules %}
+  <section class="module-row" id="module-{{m.id}}">
+    <div class="module-heading">
+      <img src="/static/img/lesson-{{loop.index0%3+1}}.svg" width="62" height="58" alt="">
+      <div>
+        <div class="module-caption">{{ui.index(loop.index)}} <span>·</span> {{'Obligatoire' if m.obligatoire else 'Facultatif'}}</div>
+        <h2>{{m.titre}}</h2>
+      </div>
+      <a class="button outline compact" href="{{url_for('admin.edit_module',mid=m.id)}}">{{icon('edit',17)}} Modifier le contenu<span class="sr"> de {{m.titre}}</span></a>
+    </div>
+    <div class="module-tools">
+      <div class="module-meta">
+        <span>{{icon('quiz',17)}} {% if m.quiz_ready %}{% set n=m.questions_par_competence*m.skills|length %}Quiz de {{n}} question{{'s' if n>1}}{% else %}Quiz en préparation{% endif %}</span>
+        <span>Seuil {{ui.pct(m.seuil)}}</span>
+        <span>{{m.max_tentatives}} essai{{'s' if m.max_tentatives>1}}</span>
+        <a class="link" href="{{url_for('admin.questions',_anchor='module-'~m.id)}}">Banque de questions {{icon('right',15)}}</a>
+      </div>
+      {% if not m.quiz_ready %}
+      <div class="quiz-needs">
+        <p>Complétez chaque compétence pour rendre le quiz accessible.</p>
+        {% for s in m.skills if s.available < m.questions_par_competence %}
+          <div class="between"><span>{{s.libelle}} · {{s.available}} / {{m.questions_par_competence}}</span>
+            <a class="link" href="{{url_for('admin.edit_question',skill_id=s.id)}}">{{icon('plus',15)}} Ajouter une question<span class="sr"> pour {{s.libelle}}</span></a>
+          </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <details class="module-options" id="regles-{{m.id}}">
+        <summary>{{icon('down',17)}} Paramètres et prérequis<span class="sr"> de {{m.titre}}</span></summary>
+        <form autocomplete="off" method="post" data-dirty data-busy action="{{url_for('admin.update',mid=m.id)}}">
+          {{csrf()}}<input type="hidden" name="change_prerequisites" value="1">
+          <div class="rule-pair">
+            <label class="field">Seuil de réussite (%)<input type="number" name="seuil" inputmode="decimal" min="0" max="100" step=".01" required value="{{m.seuil}}"></label>
+            <label class="field">Essais maximum<input type="number" name="max_tentatives" inputmode="numeric" min="1" max="100" required value="{{m.max_tentatives}}"></label>
+          </div>
+          <fieldset class="requirements">
+            <legend>Prérequis</legend>
+            {% for other in modules if other.id!=m.id and other.quiz_ready %}
+              <label class="check"><input type="checkbox" name="prerequis" value="{{other.id}}" {% if other in m.prerequisites %}checked{% endif %}>{{other.titre}}</label>
+            {% else %}<small>Aucun autre module avec un quiz prêt.</small>{% endfor %}
+          </fieldset>
+          <div class="actions"><button class="button compact">Enregistrer les paramètres</button>
+            <small>Les essais en cours conservent leur seuil de départ.</small></div>
+        </form>
+      </details>
+    </div>
+  </section>
+{% else %}<p>Créez le premier module du parcours.</p>{% endfor %}
+</div>
+{% endblock %}

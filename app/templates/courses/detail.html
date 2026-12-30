@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui %}
+{% block title %}{{m.titre}}{% endblock %}
+{% block content %}
+{{ui.back('/tableau-de-bord','Mon parcours')}}
+<div class="page-title"><h1>{{m.titre}}</h1>{{ui.status(row.etat,states[row.etat])}}</div>
+<div class="columns">
+  <article class="lesson">
+    {% if lesson.sous_titre %}<h2>{{lesson.sous_titre}}</h2>{% endif %}
+    <p class="lines">{{lesson.contenu}}</p>
+    {% if lesson.exemple %}
+    <div class="editor">
+      <div class="between"><span>{{icon('code',18)}} exemple.py</span><button data-copy="exemple" class="text-button" hidden>{{icon('copy',16)}}<span aria-live="polite">Copier</span></button></div>
+      <pre tabindex="0" aria-label="Exemple en Python"><code translate="no" id="exemple">{{lesson.exemple}}</code></pre>
+    </div>
+    {% endif %}
+    {% if lesson.exercice %}<h2 class="exercise-title">À vous de jouer</h2><p class="lines">{{lesson.exercice}}</p>{% endif %}
+    {% if lesson.solution %}
+    <details id="solution" class="solution"><summary>{{icon('down',17)}}<span>Afficher la solution</span><span>Masquer la solution</span></summary>
+      {% if lesson.solution_code %}<pre tabindex="0"><code translate="no">{{lesson.solution}}</code></pre>{% else %}<p class="lines">{{lesson.solution}}</p>{% endif %}
+    </details>
+    {% endif %}
+  </article>
+  {% include 'quiz/start.html' %}
+</div>
+{% endblock %}

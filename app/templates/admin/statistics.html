@@ -1,0 +1,13 @@
+<section class="stats">
+  <h2>Progression par module</h2><p>Validations et moyenne des meilleurs scores.</p>
+  {% for s in stats %}
+    <div class="stat">
+      <img src="/static/img/lesson-{{loop.index0%3+1}}.svg" width="49" height="46" alt="">
+      <div>
+        <div class="between"><h3>{{s.titre}}</h3><b>{{s.valides}} / {{s.effectif}}</b></div>
+        {{ui.bar(s.valides,s.effectif,'Validations du module ' ~ s.code)}}
+        <small>{{s.code}} · {% if s.moyenne!=none %}{{ui.pct(s.moyenne)}} sur {{s.notes}} apprenant{{'s' if s.notes>1}}{% else %}Aucune tentative terminée{% endif %}</small>
+      </div>
+    </div>
+  {% else %}<p>Aucun module.</p>{% endfor %}
+</section>

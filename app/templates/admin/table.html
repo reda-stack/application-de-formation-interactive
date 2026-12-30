@@ -1,0 +1,25 @@
+<div class="section-line">
+  {% if full_list %}<h1>Apprenants</h1>{% else %}<h2>Apprenants</h2>{% endif %}
+  <label class="search" hidden>
+    {{icon('search',18)}}<input type="search" id="search" name="q" aria-label="Rechercher un apprenant" placeholder="Rechercher un apprenant…" autocomplete="off">
+  </label>
+</div>
+<div class="table">
+  <table aria-label="Suivi des apprenants">
+    <thead><tr><th>Nom</th><th>Modules validés</th><th>Essais</th><th>Bilan</th><th>Certificat</th></tr></thead>
+    <tbody>
+      {% for p in people %}
+      <tr data-filter="{{p.nom}}">
+        <th scope="row"><a class="person" href="{{url_for('admin.learner',uid=p.user_id)}}"><span class="avatar tone-{{loop.index0%3}}" aria-hidden="true">{{p.nom[:1]|upper}}</span>{{p.nom}}{{icon('right',16)}}</a></th>
+        <td data-label="Modules validés"><div class="small-progress">{{ui.bar(p.acquis,p.requis,'Modules validés')}}{{p.acquis}} / {{p.requis}}</div></td>
+        <td data-label="Essais">{{p.essais}}</td>
+        <td data-label="Bilan"><a class="link" aria-label="Bilan CSV de {{p.nom}}" href="{{url_for('exports.report',uid=p.user_id)}}">{{icon('download',16)}} CSV</a></td>
+        <td data-label="Certificat">{% if p.uuid %}<a class="link" aria-label="Certificat PDF de {{p.nom}}" href="{{url_for('exports.certificate',reference=p.uuid)}}">{{icon('download',16)}} PDF</a>{% else %}<span class="muted">Non délivré</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if not people %}<p class="empty">Aucun apprenant inscrit.</p>{% endif %}
+<p id="none" class="empty" hidden>Aucun apprenant ne correspond à votre recherche.</p>
+<span id="matches" class="sr" role="status"></span>

@@ -1,0 +1,38 @@
+{% from 'ui.html' import index, status, pct %}
+<div class="folders">
+{% for m in modules %}
+  {% set p=progress.get(m.id) if progress is defined else none %}
+  {% set locked=p and p.etat=='verrouille' %}
+  {% set number=loop.index0%3 + 1 %}
+  <article class="folder folder-{{number}}">
+    <div class="folder-tab">{{index(loop.index)}}</div>
+    <div class="folder-body">
+      <div class="between">
+        <img src="/static/img/lesson-{{number}}.svg" width="72" height="64" alt="" loading="lazy">
+        {% if p %}{{status(p.etat,states[p.etat])}}{% elif m.quiz_ready %}{% set n=m.questions_par_competence * m.skills|length %}<span class="qcount">{{icon('quiz',16)}}<span>Quiz de {{n}} question{{'s' if n>1}}</span></span>{% else %}<span class="qcount">{{icon('book',16)}} Cours</span>{% endif %}
+      </div>
+      {% if request.endpoint=='courses.listing' %}<h2>{{m.titre}}</h2>{% else %}<h3>{{m.titre}}</h3>{% endif %}
+      <p>{% if m.skills|length==1 and m.skills[0].libelle==m.titre %}{{m.lesson.sous_titre or ('Cours et exercice' if m.lesson.exercice else 'Cours')}}{% else %}{% for skill in m.skills %}{% if loop.first %}{{skill.libelle|replace('Types et conversions','Types, conversions')}}{% else %}{{' et ' if loop.last else ', '}}{{skill.libelle|lower}}{% endif %}{% endfor %}{% endif %}</p>
+      {% if not m.obligatoire %}<small class="optional-module">Module facultatif</small>{% endif %}
+      {% if p %}
+        {% if m.quiz_ready %}<div class="details-line">Essais utilisés&ensp;{{p.nb_essais}} / {{p.max_tentatives}}{% if p.meilleure_note!=none %}<br>Meilleure note {{pct(p.meilleure_note)}}{% endif %}</div>{% else %}<div class="details-line">Quiz en préparation</div>{% endif %}
+        {% if locked %}<p class="folder-end">{{icon('lock',16)}}Validez {{m.prerequisites|map(attribute='code')|join(', ')}} pour continuer</p>
+        {% else %}
+          <a class="folder-end" href="{{url_for('quiz.show',aid=p.essai_ouvert) if p.essai_ouvert else url_for('courses.detail',mid=m.id)}}">{{'Reprendre le quiz' if p.essai_ouvert else 'Revoir le cours' if p.etat in ('valide','epuise') else 'Ouvrir le module'}} {{icon('right',17)}}</a>
+          {% if p.essai_ouvert %}<a class="subtle" href="{{url_for('courses.detail',mid=m.id)}}">Relire le cours</a>{% endif %}
+        {% endif %}
+      {% else %}
+        <details class="preview" id="apercu-{{m.id}}">
+          <summary>Aperçu du module {{icon('plus',18)}}</summary>
+          {% set lesson=m.lesson %}
+          <div><strong>{{'Exercice' if lesson.exercice else 'Présentation'}}</strong>
+          <p class="lines">{{lesson.exercice or lesson.contenu|truncate(240)}}</p>
+          {% if m.prerequisites %}<p>Prérequis&ensp;{{m.prerequisites|map(attribute='titre')|join(', ')}}</p>{% endif %}
+          {% if m.quiz_ready %}<p>Seuil de réussite&ensp;{{pct(m.seuil)}}</p>{% endif %}
+          <a class="link" href="/inscription">S’inscrire au parcours</a></div>
+        </details>
+      {% endif %}
+    </div>
+  </article>
+{% else %}<p>Le programme sera disponible dès la publication du premier module.</p>{% endfor %}
+</div>

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui %}
+{% set heading='Modifier la question' if old else 'Ajouter une question' %}
+{% block title %}{{heading}}{% endblock %}
+{% block content %}
+<div class="question-form">
+  {{ui.back('/admin/questions','Banque de questions')}}
+  <div class="page-title"><div><h1>{{heading}}</h1>
+    {% if old %}<p>La nouvelle version s’appliquera aux futurs quiz. Les anciens énoncés et corrigés seront conservés.</p>{% endif %}
+  </div></div>
+  <form autocomplete="off" method="post" data-dirty data-busy>
+    {{form.hidden_tag()}}
+    <div class="split">
+      <label class="field">Compétence
+        <select name="skill_id" required {% if old %}disabled{% endif %}>
+          {% for m in modules %}{% for s in m.skills %}
+            <option value="{{s.id}}" {% if selected==s.id %}selected{% endif %}>{{m.code}} · {{s.libelle}}</option>
+          {% endfor %}{% endfor %}
+        </select>
+      </label>
+      <label class="field">Poids{{form.poids(type='number',inputmode='decimal',step='0.01',min='0.01',max='999999',required=True)}}</label>
+    </div>
+    <label class="field">Énoncé<textarea name="enonce" maxlength="800" rows="3" required>{{form.enonce.data or ''}}</textarea></label>
+    <fieldset>
+      <legend>Réponses proposées</legend>
+      <p>Indiquez la bonne réponse en cochant le cercle à sa gauche.</p>
+      {% for i in range(1,4) %}
+        <div class="proposition">
+          <label><input type="radio" name="solution" value="{{i}}" aria-label="La proposition {{i}} est correcte" {% if i==form.solution.data %}checked{% endif %} required>{{i}}</label>
+          {{form['option'~i](required=True,maxlength=400,spellcheck='false',aria_label='Proposition '~i,placeholder='Proposition '~i~'…')}}
+        </div>
+      {% endfor %}
+    </fieldset>
+    <label class="field">Explication<textarea name="explication" maxlength="1500" rows="4" required>{{form.explication.data or ''}}</textarea></label>
+    {% for key,errors in form.errors.items() if key!='csrf_token' %}
+      <p class="field-error" role="alert">{{ {'poids':'Vérifiez le poids de la question.', 'solution':'Sélectionnez la bonne réponse.'}.get(key, errors[0]) }}</p>
+    {% endfor %}
+    <div class="actions"><button class="button">Enregistrer la question</button><a class="text-button" href="/admin/questions">Annuler</a></div>
+  </form>
+</div>
+{% endblock %}

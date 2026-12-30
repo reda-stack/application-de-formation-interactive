@@ -1,0 +1,36 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui %}
+{% block title %}Résultat · {{a.module.titre}}{% endblock %}
+{% block content %}
+{% set passed=a.statut=='reussie' %}
+{{ui.back('/tableau-de-bord','Mon parcours')}}
+<div class="result-head {{'success' if passed}}">
+  <div><h1>{{'Module validé' if passed else 'Seuil non atteint'}}</h1>
+    <p>{{a.module.titre}} <span class="dot">·</span> Essai {{a.numero}} <span class="dot">·</span> Seuil {{ui.pct(a.seuil_applique)}}</p>
+  </div><strong>{{ui.pct(a.score)}}</strong>
+</div>
+<div class="columns">
+  <section class="corrections">
+    <h2>Corrigé</h2>
+    {% for i in a.items %}
+    {% set correct=i.question.choices|selectattr('correct')|first %}
+    {% set ok=i.answer and i.answer.choice_id==correct.id %}
+    <article class="correction">
+      <h3><span class="{{'good' if ok else 'wrong'}}">{{icon('check' if ok else 'close')}}<span class="sr">{{'Correct' if ok else 'À revoir'}}</span></span>{{loop.index}}. {{i.question.enonce|replace(' ?',' ?')}}</h3>
+      <dl>
+        <div><dt>Votre réponse</dt><dd>{% if i.answer %}{% for c in i.question.choices if c.id==i.answer.choice_id %}{{c.texte}}{% endfor %}{% else %}Aucune{% endif %}</dd></div>
+        <div><dt>Solution</dt><dd>{{correct.texte}}</dd></div>
+      </dl>
+      <p>{{i.question.explication}}</p>
+    </article>
+    {% endfor %}
+  </section>
+  <aside class="side feedback">
+    <h2>Par compétence</h2>
+    {% for s in skills %}
+      <div class="between"><strong>{{s.libelle}}</strong><b>{{ui.pct(s.note)}}</b></div>
+      {{ui.bar(s.note,100,s.libelle)}}<p>{{s.retour}}</p>
+    {% endfor %}
+    <a class="button wide" href="/tableau-de-bord">Retour au parcours</a>
+  </aside>
+</div>
+{% endblock %}

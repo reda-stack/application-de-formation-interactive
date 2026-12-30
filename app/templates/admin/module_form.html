@@ -1,0 +1,90 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui %}
+{% set heading='Modifier le contenu' if module else 'Ajouter un module' %}
+{% block title %}{{heading}}{% endblock %}
+{% macro field(f, help='', required=false) %}
+<div class="field">
+  <label for="{{f.id}}">{{f.label.text}}{% if required %} <span aria-hidden="true">*</span>{% endif %}</label>
+  {% if help %}<small id="{{f.id}}-help">{{help}}</small>{% endif %}
+  {{f(required=required, aria_invalid='true' if f.errors else 'false',
+      aria_describedby=(f.id~'-help ' if help else '')~(f.id~'-err' if f.errors else '') or false,
+      **kwargs)}}
+  {% if f.errors %}<small class="field-error" id="{{f.id}}-err" role="alert">{{f.errors[0]}}</small>{% endif %}
+</div>
+{% endmacro %}
+{% block content %}
+{{ui.back(url_for('admin.courses'),'Gestion des modules')}}
+<div class="page-title">
+  <div><h1>{{heading}}</h1>
+    <p>{% if module %}{{module.code}} · {{module.titre}}{% else %}Le nouveau module sera facultatif pour la certification.{% endif %}</p>
+  </div>
+  <button type="button" class="button outline compact" id="open-preview" aria-haspopup="dialog" hidden>{{icon('eye',18)}} Aperçu apprenant</button>
+</div>
+<form class="course-form" method="post" enctype="multipart/form-data" autocomplete="off" data-dirty data-busy>
+  {{form.hidden_tag()}}
+  <div class="course-fields">
+    <section>
+      <h2>Leçon</h2>
+      {{field(form.titre, required=true, maxlength=100, placeholder='Ex. Les dictionnaires en Python…')}}
+      {{field(form.sous_titre, maxlength=150, placeholder='Ex. Accéder aux valeurs par leur clé…')}}
+      {{field(form.contenu, 'Les paragraphes et les sauts de ligne seront conservés.', required=true, rows=8,
+              placeholder='Présentez la notion et expliquez son utilisation…')}}
+      {{field(form.exemple, rows=5, spellcheck='false', class_='source-text', placeholder='Ex. print(len(donnees))…')}}
+    </section>
+    <section>
+      <h2>Exercice et solution</h2>
+      {{field(form.exercice, rows=4, placeholder='Proposez un exercice à réaliser…')}}
+      {{field(form.solution, rows=5, placeholder='Donnez la correction ou expliquez les étapes…')}}
+      <label class="check">{{form.solution_code}} {{form.solution_code.label.text}}</label>
+    </section>
+    {% if not module %}
+    <section>
+      <h2>Configuration du quiz</h2>
+      {{field(form.competences, 'Une compétence par ligne. Laissez vide pour utiliser le titre du module comme compétence.', rows=3, placeholder='Ex. Lecture d’un dictionnaire…')}}
+      <div class="rule-trio">
+        {{field(form.questions_par_competence, type='number', min=1, max=30, inputmode='numeric', required=true)}}
+        {{field(form.seuil, type='number', step='0.01', min=0, max=100, inputmode='decimal', required=true)}}
+        {{field(form.max_tentatives, type='number', min=1, max=100, inputmode='numeric', required=true)}}
+      </div>
+      <fieldset class="requirements">
+        <legend>Modules à valider pour accéder à ce cours</legend>
+        <small>Seuls les modules avec un quiz prêt sont proposés. Ne cochez rien pour un accès libre.</small>
+        {% for id,title in form.prerequis.choices %}
+          <label class="check"><input type="checkbox" name="prerequis" value="{{id}}" {% if id in (form.prerequis.data or []) %}checked{% endif %}>{{title}}</label>
+        {% endfor %}
+        {% if form.prerequis.errors %}<p class="field-error" role="alert">Sélectionnez uniquement les prérequis proposés.</p>{% endif %}
+      </fieldset>
+    </section>
+    {% endif %}
+  </div>
+  <aside class="course-publish side">
+    <h2>{{icon('book',21)}} Publication</h2>
+    {% if module %}
+      <p>Les modifications seront visibles dès l’enregistrement. Les quiz, les résultats et les essais en cours seront conservés.</p>
+    {% else %}
+      <p>Le cours sera visible dès sa création. Ajoutez ensuite vos questions dans la banque pour activer le quiz.</p>
+      <p id="quiz-target" role="status" hidden></p>
+    {% endif %}
+    <small>* Champs obligatoires</small>
+    <button type="submit" class="button wide">{{icon('check',18)}} {{'Enregistrer les modifications' if module else 'Créer le module'}}</button>
+    <a class="text-button" href="{{url_for('admin.courses')}}">Annuler</a>
+  </aside>
+</form>
+<dialog class="course-preview" aria-labelledby="preview-title" id="course-preview">
+  <div class="between">
+    <strong>Aperçu apprenant</strong>
+    <form method="dialog"><button class="icon-button" aria-label="Fermer l’aperçu">{{icon('close')}}</button></form>
+  </div>
+  <h2 id="preview-title" data-value="titre"></h2>
+  <article class="lesson">
+    <h3 data-value="sous_titre"></h3><p class="lines" data-value="contenu"></p>
+    <div class="editor" data-visible="exemple"><div class="between"><span>{{icon('code',18)}} exemple.py</span></div>
+      <pre tabindex="0"><code translate="no" data-value="exemple"></code></pre></div>
+    <h3 data-visible="exercice" class="exercise-title">À vous de jouer</h3>
+    <p class="lines" data-value="exercice"></p>
+    <details class="solution" data-visible="solution"><summary>{{icon('down',17)}}<span>Afficher la solution</span><span>Masquer la solution</span></summary>
+      <p class="lines" data-value="solution"></p><pre tabindex="0"><code data-value="solution" translate="no"></code></pre>
+    </details>
+  </article>
+</dialog>
+{% endblock %}
+{% block scripts %}<script defer src="/static/js/module.js"></script>{% endblock %}

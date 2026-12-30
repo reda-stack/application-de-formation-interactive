@@ -1,0 +1,46 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui %}
+{% block title %}Suivi de {{student.nom}}{% endblock %}
+{% block content %}
+{{ui.back('/admin/apprenants','Apprenants')}}
+<div class="page-title">
+  <div><h1>{{student.nom}}</h1><p>{{student.email}}</p></div>
+  <div class="actions">{{ui.cv(student.id)}}{% if cert %}{{ui.cert_link(cert.uuid)}}{% endif %}</div>
+</div>
+<div class="account-line">
+  {{ui.status('valide' if student.actif else 'verrouille','Compte actif' if student.actif else 'Compte désactivé')}}
+  {% if student.mot_de_passe_hache %}
+    {% set act='Suspendre l’accès' if student.actif else 'Rétablir l’accès' %}
+    <form method="post" action="{{url_for('admin.switch',uid=student.id)}}" data-confirm="{{act}} de {{student.nom}} ?" data-body="{{'La connexion sera bloquée. Les résultats seront conservés.' if student.actif else 'Cet apprenant pourra à nouveau accéder à son compte.'}}">
+      {{csrf()}}<button class="link {{'danger' if student.actif}}" name="actif" value="{{0 if student.actif else 1}}">{{act}}</button>
+    </form>
+  {% endif %}
+</div>
+<h2>Progression</h2>
+<div class="module-summary">
+  {% for p in progress.values() %}
+    <div>{{ui.index(loop.index)}}<h3>{{p.titre}}</h3>
+      <p>Essais utilisés&ensp;{{p.nb_essais}} / {{p.max_tentatives}}</p>{{ui.status(p.etat,states[p.etat])}}
+    </div>
+  {% endfor %}
+</div>
+<h2>Tentatives</h2>
+<div class="disclosures">
+{% for a in attempts %}
+  <details id="essai-{{a.id}}">
+    <summary>
+      <span>{{a.module.code}} · Essai {{a.numero}}</span>
+      {{ui.status(a.statut,states[a.statut])}}<b>{{ui.pct(a.score) if a.fin else '—'}}</b>{{icon('down',18)}}
+    </summary>
+    <div>
+      <p>{{ui.when(a.debut)}} · Graine {{a.graine}} · Seuil {{ui.pct(a.seuil_applique)}}</p>
+      {% for s in scores.get(a.id,[]) %}<p><strong>{{s.libelle}} · {{ui.pct(s.note)}}</strong> {{s.retour}}</p>{% endfor %}
+      <ol>{% for item in a.items %}<li>{{item.question.enonce}}
+        {% if item.answer %}{% for c in item.question.choices if item.answer.choice_id==c.id %}
+          <strong class="{{'good' if c.correct else 'wrong'}}">{{c.texte}} {{'✓' if c.correct else '✗'}}</strong>
+        {% endfor %}{% else %}<strong>Sans réponse</strong>{% endif %}
+      </li>{% endfor %}</ol>
+    </div>
+  </details>
+{% else %}<p>Aucune tentative.</p>{% endfor %}
+</div>
+{% endblock %}

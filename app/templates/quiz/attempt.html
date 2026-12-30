@@ -1,0 +1,39 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui %}
+{% block title %}Quiz · {{a.module.titre}}{% endblock %}
+{% block content %}
+{{ui.back('/tableau-de-bord','Mon parcours')}}
+<div class="page-title"><div><h1>{{a.module.titre}}</h1><p>Essai {{a.numero}} <span class="dot">·</span> Seuil de réussite {{ui.pct(a.seuil_applique)}}</p></div></div>
+<div class="quiz-layout">
+  <aside class="quiz-guide side">
+    <div class="between"><h2>Questions</h2><strong id="answered"></strong></div>
+    <nav aria-label="Accès aux questions">
+    {% for item in a.items %}<a href="#q{{loop.index}}" aria-label="Question {{loop.index}}" {% if item.answer %}class="done"{% endif %}>{{loop.index}}</a>{% endfor %}
+    </nav>
+    <div class="save-state">{{icon('disk',17)}}<span role="status" id="status">Enregistrement à la validation</span></div>
+    <button id="retry" class="link" hidden>Réessayer l’enregistrement</button>
+    <a class="link" href="#finish">Fin du quiz {{icon('below',16)}}</a>
+  </aside>
+  <form id="quiz" method="post" autocomplete="off" action="{{url_for('quiz.submit',aid=a.id)}}">
+    {{csrf()}}
+    {% for item in a.items %}
+    <fieldset class="question" id="q{{loop.index}}" tabindex="-1" data-save="{{url_for('quiz.answer',aid=a.id,item=item.id)}}">
+      <legend>
+        <span class="between"><span>Question {{loop.index}} / {{a.items|length}}</span><span>Poids {{('%g'|format(item.poids_applique))|replace('.',',')}}</span></span>
+        <span class="prompt">{{item.question.enonce|replace(' ?',' ?')}}</span>
+      </legend>
+      {% for c in item.question.choices %}
+      <label class="option"><input type="radio" name="answer_{{item.id}}" value="{{c.id}}" {% if item.answer and item.answer.choice_id==c.id %}checked{% endif %}><span translate="no">{{c.texte}}</span></label>
+      {% endfor %}
+    </fieldset>
+    {% endfor %}
+    <section id="finish">
+      <h2>Terminer le quiz</h2>
+      <p>Après validation, vos réponses seront définitives. Chaque question sans réponse rapporte zéro point.</p>
+      <label class="check missing"><input type="checkbox" name="confirm_missing" value="yes">Je souhaite soumettre même s’il reste des questions sans réponse.</label>
+      <p role="alert" id="incomplete" hidden>Répondez aux questions restantes ou cochez la case pour confirmer l’envoi incomplet.</p>
+      <button class="button" type="submit">Valider mes réponses {{icon('check',19)}}</button>
+    </section>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script defer src="/static/js/quiz.js"></script>{% endblock %}

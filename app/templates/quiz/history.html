@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% import 'ui.html' as ui %}
+{% block title %}Historique{% endblock %}
+{% block content %}
+<div class="page-title"><h1>Mes tentatives</h1>{{ui.cv(current_user.id)}}</div>
+{% if attempts %}
+<div class="table"><table aria-label="Historique des tentatives">
+  <thead><tr><th>Module</th><th>Essai</th><th>Début</th><th>État</th><th>Note</th><th>Quiz</th></tr></thead>
+  <tbody>{% for a in attempts %}
+    <tr>
+      <th scope="row">{{a.module.titre}}</th><td data-label="Essai">{{a.numero}}</td><td data-label="Début">{{ui.when(a.debut)}}</td>
+      <td data-label="État">{{ui.status(a.statut,states[a.statut])}}</td><td data-label="Note">{{ui.pct(a.score) if a.fin else '—'}}</td>
+      <td data-label="Quiz"><a class="link" href="{{url_for('quiz.show',aid=a.id)}}">{{'Corrigé' if a.fin else 'Reprendre'}} {{icon('right',16)}}</a></td>
+    </tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}<div class="empty">{{icon('clock',36)}}<p>Votre premier quiz apparaîtra ici.</p><a class="button" href="/modules">Voir les modules</a></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,52 @@
+{% from 'ui.html' import icon,mark,csrf,confirm_dialog %}
+{% set signed=current_user.is_authenticated %}
+{% set trainer=signed and current_user.trainer %}
+{% set nav = [('/formateur','Vue d’ensemble'),('/admin/apprenants','Apprenants'),('/admin/modules','Modules'),('/admin/questions','Questions')] if trainer else
+   [('/tableau-de-bord','Mon espace'),('/modules','Modules'),('/historique','Historique')] if signed else
+   [('/','Accueil'),('/#programme','Programme'),('/#certification','Certification')] %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>{% block title %}Apprendre Python{% endblock %} · PyForma</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/logo.svg">
+  <link rel="preload" href="/static/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  {% for sheet in ['style','dashboard','quiz'] %}<link rel="stylesheet" href="{{url_for('static',filename='css/' ~ sheet ~ '.css')}}">{% endfor %}
+  <script defer src="/static/js/main.js"></script>
+</head>
+<body class="{{ 'connected' if signed else 'visitor' }}">
+  <a class="skip" href="#principal">Aller au contenu</a>
+  <header class="mast">
+    <div class="shell navline">
+      <a class="logo" href="/" aria-label="PyForma, accueil">{{mark()}}</a>
+      <nav aria-label="Navigation principale" id="navigation">
+        {% for href, caption in nav %}
+        <a href="{{href}}" {% if request.path==href or (href!='/' and request.path.startswith(href+'/')) %}aria-current="page"{% endif %}>{{caption}}</a>
+        {% endfor %}
+        {% if not signed %}<a class="signup-nav" href="/inscription">S’inscrire</a>{% endif %}
+      </nav>
+      <div class="access">
+        {% if signed %}
+          <span class="who" title="{{current_user.nom}}"><span class="avatar">{{current_user.nom[:1]|upper}}</span><span>{{ 'Formateur' if trainer else 'Apprenant' }}</span></span>
+          <form method="post" action="/deconnexion">{{csrf()}}<button class="icon-button" title="Se déconnecter" aria-label="Se déconnecter">{{icon('logout')}}</button></form>
+        {% else %}
+          <a class="login-link" href="/connexion">Se connecter</a>
+          <a class="button compact" href="/inscription">S’inscrire</a>
+        {% endif %}
+        <button class="icon-button toggle-nav" aria-controls="navigation" aria-expanded="false" aria-label="Menu principal" hidden>{{icon('menu')}}{{icon('close')}}</button>
+      </div>
+    </div>
+  </header>
+  <main id="principal" tabindex="-1" class="{% block layout %}shell workspace{% endblock %}">
+    {% for category,msg in get_flashed_messages(with_categories=true) %}
+      <div class="alert {{category}}" role="{{'alert' if category=='error' else 'status'}}" tabindex="-1">{{icon('info')}}<span>{{msg}}</span></div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="foot"><div class="shell"><a href="/" aria-label="PyForma, accueil">{{mark()}}</a><span>Formation interactive en Python</span><a class="top" href="#principal">Haut de page {{icon('below',16)}}</a></div></footer>
+  {{confirm_dialog()}}
+  {% block scripts %}{% endblock %}
+</body>
+</html>
